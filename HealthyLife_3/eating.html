@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healthy Life — Healthy Eating</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-warning py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-dark" href="index.html">Healthy Life</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="fitness.html">Fitness</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="eating.html">Eating</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="mental.html">Wellness</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+  <section class="card bg-warning text-white shadow-sm p-4 mb-4">
+    <h2 class="text-center mb-3">Foods to Include in Your Diet</h2>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">Oatmeal — rich in fiber</li>
+      <li class="list-group-item">Eggs — high quality protein</li>
+      <li class="list-group-item">Fish (omega-3) — brain health</li>
+      <li class="list-group-item">Vegetables & fruits — vitamins & minerals</li>
+    </ul>
+  </section>
+
+  <section class="card shadow-sm p-4 mb-4">
+    <h3 class="text-center text-warning mb-3">Sample Daily Menu</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center">
+        <thead class="table-warning">
+          <tr><th>Meal</th><th>Dish</th><th>Calories</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Breakfast</td><td>Oatmeal with berries</td><td>350</td></tr>
+          <tr><td>Lunch</td><td>Grilled chicken + salad</td><td>450</td></tr>
+          <tr><td>Dinner</td><td>Fish + vegetables</td><td>400</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card shadow-sm p-4">
+    <h3 class="text-center text-warning mb-3">Nutrition Principles</h3>
+    <p class="text-justify mb-3">
+      Healthy eating means consuming a variety of foods that give you essential nutrients —
+      proteins, carbs, fats, vitamins, minerals, and water — to maintain health, energy, and mood.
+    </p>
+    <div class="text-center">
+      <span class="badge text-bg-warning fs-6 p-2">Balance • Variety • Moderation</span>
+    </div>
+  </section>
+
+  <section class="card shadow-sm p-4 mt-4" id="a5-animate">
+    <h3 class="text-center text-warning mb-3">Interactive Calorie Meter & Plate</h3>
+    <div class="mb-4">
+      <p class="mb-2">Calorie Meter (Breakfast → Lunch → Dinner)</p>
+      <div class="border rounded bg-light" style="height: 14px; position: relative; overflow: hidden;">
+        <div id="calBar" style="position:absolute; left:0; top:0; height:100%; width:0; background:#ffc107; opacity:1;"></div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <button id="cal-seq" class="btn btn-outline-warning">Run Sequence</button>
+        <button id="cal-reset" class="btn btn-outline-secondary">Reset</button>
+      </div>
+    </div>
+    <div class="border rounded p-3 position-relative overflow-hidden" style="min-height:140px;">
+      <div id="plate" class="border rounded bg-white shadow-sm p-3" style="position:relative; width:160px; height:90px;">
+        <strong>Plate</strong>
+        <div class="small text-muted">greens + protein + grains</div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button id="plate-combo" class="btn btn-outline-success">Run Combo</button>
+        <button id="plate-reset" class="btn btn-outline-secondary">Reset Plate</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-warning text-dark text-center py-3 mt-5">
+  <div class="container">
+    <address class="mb-1">Contact: <a href="mailto:info@healthy.example" class="text-dark fw-semibold">info@healthy.example</a></address>
+    <p class="mb-0">&copy; <span id="year">2025</span> HealthyLife</p>
+  </div>
+</footer>
+
+<div class="modal fade" id="imgModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-dark">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img id="modalImage" src="" class="w-100 h-100 object-fit-contain" alt="Full view">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-bs-img]');
+  if(!t) return;
+  const src = t.getAttribute('data-bs-img');
+  const modalImg = document.getElementById('modalImage');
+  if(modalImg) modalImg.src = src;
+});
+</script>
+<script>
+(function() {
+  try {
+    var here = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.navbar .nav-link').forEach(function(a){
+      var target = a.getAttribute('href') || '';
+      if (target === here) a.classList.add('active');
+    });
+  } catch(e) {}
+  try {
+    var el = document.getElementById('today-date') || document.querySelector('time[data-today]');
+    if (el) {
+      var d = new Date();
+      var fmt = d.toLocaleDateString(undefined, { day:'2-digit', month:'short', year:'numeric'});
+      el.textContent = fmt.replace('.', '');
+      if (el.tagName.toLowerCase()==='time') {
+        el.setAttribute('datetime', d.toISOString().slice(0,10));
+      }
+    }
+  } catch(e) {}
+})();
+</script>
+<script>
+$(function(){
+  $('#cal-seq').on('click', function(){
+    const $bar = $('#calBar');
+    $bar.stop(true, false)
+        .animate({ width: '33%', opacity: 0.9 }, 400)
+        .animate({ width: '66%', opacity: 0.8 }, 400)
+        .animate({ width: '100%', opacity: 1.0 }, 500);
+  });
+  $('#cal-reset').on('click', function(){
+    $('#calBar').stop(true, false).css({ width: 0, opacity: 1 });
+  });
+  $('#plate-combo').on('click', function(){
+    $('#plate').stop(true, false).animate({
+      left: '+=180',
+      top: '+=10',
+      width: 220,
+      height: 110,
+      opacity: 0.85
+    }, 600);
+  });
+  $('#plate-reset').on('click', function(){
+    $('#plate').stop(true, false).css({ left: 0, top: 0, width: 160, height: 90, opacity: 1 });
+  });
+});
+</script>
+<script src="js/script.js"></script>
+</body>
+</html>
